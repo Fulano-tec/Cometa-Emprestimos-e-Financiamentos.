@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cometa Empréstimos e Financiamentos | Simule seu crédito</title>
+<meta name="description" content="Simule crédito consignado, com garantia de veículo ou imóvel. Atendimento para aposentados, pensionistas e negativados.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#simulador">Ir para o simulador</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Cometa<span>.</span></a>
+  <nav aria-label="Principal">
+    <a class="hide" href="#modalidades">Modalidades</a>
+    <a class="hide" href="#como-funciona">Como funciona</a>
+    <a class="hide" href="#duvidas">Dúvidas</a>
+    <a class="btn" href="cadastro.html">Quero crédito</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Crédito com parcela que cabe no seu mês</h1>
+    <p>Consignado, garantia de veículo ou imóvel. Atendemos aposentados, pensionistas e pessoas com restrição no nome, com análise individual.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#simulador">Simular agora</a>
+      <a class="btn alt" href="cadastro.html">Fazer cadastro</a>
+    </div>
+  </div>
+  <ul class="facts">
+    <li><b>Simulação sem compromisso</b>Você vê parcela e total antes de decidir.</li>
+    <li><b>Valores claros</b>Taxa, parcelas e total informados na proposta.</li>
+    <li><b>Dados protegidos</b>Tratados conforme a LGPD.</li>
+  </ul>
+</div></section>
+
+<section class="s" id="modalidades"><div class="wrap">
+  <h2>Escolha a modalidade</h2>
+  <div class="grid" id="mods"></div>
+</div></section>
+
+<section class="s w" id="simulador"><div class="wrap">
+  <h2>Simule em segundos</h2>
+  <div class="sim">
+    <div>
+      <label for="mod">Modalidade</label>
+      <select id="mod"></select>
+      <label for="valor">Valor desejado: <output id="vOut"></output></label>
+      <input type="range" id="valor" min="500" max="100000" step="100" value="5000">
+      <label for="prazo">Prazo: <output id="pOut"></output></label>
+      <input type="range" id="prazo" min="6" max="84" step="6" value="24">
+    </div>
+    <div class="result" aria-live="polite">
+      <div>Parcela estimada</div>
+      <div class="big" id="parc">–</div>
+      <dl>
+        <dt>Taxa ao mês (ilustrativa)</dt><dd id="taxa">–</dd>
+        <dt>Total a pagar</dt><dd id="tot">–</dd>
+        <dt>Juros no período</dt><dd id="jur">–</dd>
+      </dl>
+      <a class="btn" id="cta" href="cadastro.html" style="margin-top:20px;display:block">Continuar com esta simulação</a>
+      <p class="note">Simulação ilustrativa, sem valor de proposta. Taxas, IOF, tarifas e CET finais dependem da análise de crédito e constam no contrato.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="como-funciona"><div class="wrap">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><h3>Simule</h3>Escolha valor e prazo e veja a parcela estimada.</li>
+    <li><h3>Cadastre-se</h3>Informe seus dados básicos em um formulário curto.</li>
+    <li><h3>Receba o retorno</h3>Nossa equipe analisa seu perfil e entra em contato.</li>
+    <li><h3>Contrate</h3>Com a proposta aceita, o valor é liberado na sua conta.</li>
+  </ol>
+</div></section>
+
+<section class="s w" id="duvidas"><div class="wrap">
+  <h2>Dúvidas frequentes</h2>
+  <details><summary>Quem está negativado pode pedir crédito?</summary><p>Pode. Cada caso é analisado individualmente, e a aprovação depende da capacidade de pagamento e, em alguns casos, de garantia.</p></details>
+  <details><summary>A simulação tem custo?</summary><p>Não. Simular e se cadastrar não geram cobrança nem obrigação de contratar.</p></details>
+  <details><summary>Preciso dar garantia?</summary><p>Só nas modalidades com garantia de veículo ou imóvel. O consignado não exige bem em garantia.</p></details>
+  <details><summary>Como meus dados são usados?</summary><p>Apenas para análise e contato sobre sua solicitação. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><b style="color:#fff">Cometa Empréstimos e Financiamentos LTDA.</b><br>CNPJ: <!-- PREENCHER --> 00.000.000/0000-00<br>Endereço: <!-- PREENCHER -->[endereço completo]</div>
+    <div>Contato<br><a href="mailto:contato@cometa.com">contato@cometa.com</a></div>
+    <div>Institucional<br><a href="cadastro.html">Cadastro</a><br><a href="privacidade.html">Privacidade</a></div>
+  </div>
+  <p class="legal">O crédito está sujeito a análise e aprovação. Os valores exibidos são estimativas. Antes de contratar, confira taxa de juros, CET, número e valor das parcelas e o total a pagar.</p>
+</div></footer>
+<a class="wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+// Taxas ilustrativas ao mês: AJUSTE para as taxas reais da empresa.
+const MODS=[
+ {id:"consignado-privado",nome:"Consignado privado",taxa:2.2,txt:"Parcela descontada em folha, para quem tem carteira assinada."},
+ {id:"aposentados",nome:"Para aposentados e pensionistas",taxa:1.8,txt:"Desconto direto no benefício, com parcelas previsíveis."},
+ {id:"veiculo",nome:"Garantia de veículo",taxa:1.7,txt:"Use seu veículo como garantia e continue com ele."},
+ {id:"imovel",nome:"Garantia de imóvel",taxa:1.3,txt:"Valores maiores e prazos mais longos."},
+ {id:"negativados",nome:"Para negativados",taxa:4.5,txt:"Análise individual da sua capacidade de pagamento."}
+];
+const $=id=>document.getElementById(id),brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+$("mods").innerHTML=MODS.map(m=>`<div class="card"><h3>${m.nome}</h3><p>${m.txt}</p><button data-m="${m.id}">Simular esta opção</button></div>`).join("");
+$("mod").innerHTML=MODS.map(m=>`<option value="${m.id}">${m.nome}</option>`).join("");
+function calc(){
+  const m=MODS.find(x=>x.id===$("mod").value),v=+$("valor").value,n=+$("prazo").value,i=m.taxa/100;
+  const p=v*i/(1-Math.pow(1+i,-n));
+  $("vOut").textContent=brl(v);$("pOut").textContent=n+" meses";
+  $("parc").textContent=brl(p);$("taxa").textContent=m.taxa.toFixed(2).replace(".",",")+"%";
+  $("tot").textContent=brl(p*n);$("jur").textContent=brl(p*n-v);
+  $("cta").href=`cadastro.html?modalidade=${m.id}&valor=${v}&prazo=${n}`;
+}
+["mod","valor","prazo"].forEach(id=>$(id).addEventListener("input",calc));
+$("mods").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("mod").value=b.dataset.m;calc();$("simulador").scrollIntoView({behavior:"smooth"})});
+calc();
+</script>
+</body>
+</html>

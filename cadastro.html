@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro | Cometa Empréstimos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Cometa<span>.</span></a>
+  <nav><a href="index.html">Voltar ao início</a></nav>
+</div></header>
+<main><div class="form-box">
+  <h1 style="font-size:1.8rem">Solicite seu crédito</h1>
+  <p id="resumo" style="color:var(--mut)">Preencha os dados e nossa equipe entrará em contato.</p>
+  <form id="f" novalidate>
+    <label for="nome">Nome completo</label>
+    <input id="nome" autocomplete="name" required><div class="err" data-e="nome"></div>
+    <label for="cpf">CPF</label>
+    <input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"><div class="err" data-e="cpf"></div>
+    <label for="tel">Telefone com DDD</label>
+    <input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="15"><div class="err" data-e="tel"></div>
+    <label for="email">E-mail (opcional)</label>
+    <input id="email" type="email" autocomplete="email"><div class="err" data-e="email"></div>
+    <label class="chk"><input type="checkbox" id="lgpd">
+      <span>Concordo com o uso dos meus dados para análise e contato, conforme a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+    <div class="err" data-e="lgpd"></div>
+    <button class="btn" style="width:100%" type="submit">Enviar solicitação</button>
+  </form>
+  <div class="ok" id="ok" hidden><b>Solicitação enviada.</b><br>Nossa equipe entrará em contato pelo telefone informado.</div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+if(q.get("valor")){const v=(+q.get("valor")).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  $("resumo").textContent=`Simulação: ${v} em ${q.get("prazo")} meses.`}
+const dig=s=>s.replace(/\D/g,"");
+$("cpf").addEventListener("input",e=>{let d=dig(e.target.value).slice(0,11);
+  e.target.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")});
+$("tel").addEventListener("input",e=>{let d=dig(e.target.value).slice(0,11);
+  e.target.value=d.length>10?d.replace(/(\d{2})(\d{5})(\d{4})/,"($1) $2-$3"):d.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3").replace(/-$/,"")});
+function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;
+  for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if((s*10%11)%10!=c[t])return false}return true}
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const er={};
+  if($("nome").value.trim().split(/\s+/).length<2)er.nome="Informe nome e sobrenome.";
+  if(!cpfOk($("cpf").value))er.cpf="CPF inválido. Confira os números.";
+  if(dig($("tel").value).length<10)er.tel="Informe o telefone com DDD.";
+  if($("email").value&&!$("email").validity.valid)er.email="E-mail inválido.";
+  if(!$("lgpd").checked)er.lgpd="Aceite para continuar.";
+  document.querySelectorAll("[data-e]").forEach(d=>d.textContent=er[d.dataset.e]||"");
+  const first=Object.keys(er)[0];if(first){(document.getElementById(first==="tel"?"tel":first)).focus();return}
+  // TODO: enviar para seu servidor/CRM (fetch POST). Hoje apenas confirma na tela.
+  $("f").hidden=true;$("ok").hidden=false;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+# ☄️ Cometa — Empréstimos e Financiamentos
+
+Plataforma web para apresentação de modalidades de crédito, simulação de empréstimos e cadastro de solicitações de financiamento.
+
+O projeto foi desenvolvido com foco em proporcionar uma experiência simples, intuitiva e responsiva, permitindo que os usuários conheçam diferentes opções de crédito, simulem parcelas e preencham uma solicitação de atendimento.
+
+## 📌 Sobre o projeto
+
+O **Cometa Empréstimos e Financiamentos** é um projeto de desenvolvimento Front-end que simula o funcionamento de uma plataforma de crédito.
+
+A aplicação apresenta diferentes modalidades de empréstimos, disponibiliza um simulador financeiro interativo e oferece um formulário para cadastro de interessados.
+
+O objetivo é demonstrar a aplicação prática de tecnologias web na construção de uma interface funcional, organizada e acessível.
+
+## 🚀 Funcionalidades
+
+### 💰 Modalidades de crédito
+- Consignado privado.
+- Crédito para aposentados e pensionistas.
+- Empréstimo com garantia de veículo.
+- Empréstimo com garantia de imóvel.
+- Crédito para pessoas negativadas.
+
+### 📊 Simulador financeiro
+- Seleção da modalidade de crédito.
+- Escolha do valor desejado.
+- Definição do prazo de pagamento.
+- Cálculo automático das parcelas estimadas.
+- Exibição da taxa de juros mensal ilustrativa.
+- Cálculo do total a pagar.
+- Exibição dos juros estimados no período.
+- Integração dos dados da simulação com a página de cadastro.
+
+### 📝 Cadastro de clientes
+- Formulário de solicitação de crédito.
+- Campo para nome completo.
+- Campo para CPF com formatação automática.
+- Validação matemática do CPF.
+- Campo para telefone com formatação automática.
+- Campo para e-mail.
+- Validação dos campos obrigatórios.
+- Consentimento para utilização dos dados conforme a LGPD.
+- Confirmação visual após o preenchimento válido.
+
+### 🔒 Política de privacidade
+- Página dedicada à política de privacidade.
+- Informações sobre coleta e utilização de dados.
+- Apresentação dos direitos dos usuários conforme a LGPD.
+
+### 📱 Interface e experiência do usuário
+- Layout responsivo.
+- Navegação entre páginas.
+- Design adaptável para dispositivos móveis.
+- Interface organizada e intuitiva.
+- Animação de rolagem suave.
+- Elementos de acessibilidade.
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Funcionalidades e interatividade |
+
+## 📂 Estrutura do projeto
+
+```text
+Cometa/
+│
+├── index.html
+├── cadastro.html
+├── privacidade.html
+├── style.css
+└── README.md
+```
+
+## ⚙️ Como executar o projeto
+
+Não é necessário instalar dependências ou configurar um servidor.
+
+1. Faça o download ou clone este repositório.
+2. Abra a pasta do projeto.
+3. Execute o arquivo `index.html` em seu navegador.
+4. Utilize o simulador e navegue pelas funcionalidades disponíveis.
+
+Também é possível abrir o projeto utilizando a extensão Live Server no Visual Studio Code.
+
+## 🧮 Funcionamento do simulador
+
+O simulador utiliza a fórmula de amortização Price para estimar o valor das parcelas.
+
+O cálculo considera:
+
+- Valor solicitado.
+- Taxa de juros mensal ilustrativa.
+- Quantidade de parcelas.
+
+Os resultados são atualizados automaticamente conforme o usuário altera os valores.
+
+**Importante:** os valores apresentados são apenas estimativas demonstrativas. Não representam uma proposta comercial ou uma oferta real de crédito.
+
+## 🔧 Melhorias futuras
+
+- Integração com backend em Python.
+- Armazenamento de solicitações em banco de dados.
+- Painel administrativo para gerenciamento de cadastros.
+- Integração com serviços de atendimento.
+- Implementação de autenticação.
+- Aprimoramento do sistema de simulação financeira.
+- Implementação de mecanismos adicionais de segurança e proteção de dados.
+
+## ⚠️ Observações técnicas
+
+Esta versão é um protótipo Front-end.
+
+O formulário realiza validações no navegador e apresenta uma confirmação visual, mas ainda não envia os dados para um servidor ou banco de dados.
+
+As taxas utilizadas no simulador são ilustrativas e precisam ser substituídas por valores reais antes de qualquer utilização comercial.
+
+Os dados institucionais e de contato presentes no projeto também são informações demonstrativas e precisam ser configurados.
+
+## 👨‍💻 Desenvolvedor
+
+**Jonathan Daniel Bardi de Oliveira**
+
+Desenvolvedor em formação, com interesse em desenvolvimento web, programação, automações e criação de soluções tecnológicas.
+
+- GitHub: https://github.com/Fulano-tec
+- LinkedIn: https://www.linkedin.com/in/jonathan-daniel-6789bb40a/
+
+---
+
+Desenvolvido como projeto de portfólio para demonstrar conhecimentos em desenvolvimento Front-end, JavaScript, lógica de programação e construção de interfaces web.
